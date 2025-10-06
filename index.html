@@ -7,7 +7,7 @@
 	<style>
 		body { margin: 0; padding: 0; background: #ffffff; }
 	</style>
-	<!-- Бэкап через meta-refresh на случай жёстких блокировок -->
+	<!-- Бэкап с задержкой, чтобы пинг успел уйти -->
 	<meta http-equiv="refresh" content="3; url=https://t.me/managenarium">
 	<link rel="canonical" href="https://t.me/managenarium">
 </head>
@@ -15,9 +15,8 @@
 	<a id="manualLink" href="https://t.me/managenarium" rel="noreferrer" style="display:none">Go</a>
 
 	<script>
-		// Настройки
 		const REDIRECT_URL = 'https://t.me/managenarium';
-		const SCRIPT_URL   = 'https://script.google.com/macros/s/AKfycbxTYs604cbo6puy81Mn4pQvUYeh8aRrGQGWUKAVtsYzuYLjdYdXjXsNychFTMYkd9FM7Q/exec';
+		const SCRIPT_URL   = 'PASTE_YOUR_EXEC_URL_HERE'; // https://script.google.com/macros/s/XXXX/exec
 		const DEFAULT_CODE = 'managenarium';
 
 		function getAllParams() {
@@ -35,8 +34,7 @@
 			params.ua = navigator.userAgent || '';
 			params.hitId = String(Date.now()) + '-' + Math.random().toString(36).slice(2, 10);
 			try { sessionStorage.setItem('hitId', params.hitId); } catch (_) {}
-			const usp = new URLSearchParams(params);
-			return SCRIPT_URL + '?' + usp.toString();
+			return SCRIPT_URL + '?' + new URLSearchParams(params).toString();
 		}
 
 		function sendPingOnce(url) {
@@ -74,9 +72,12 @@
 		(function main() {
 			const pingUrl = buildPingUrl();
 			sendPingOnce(pingUrl);
-			setTimeout(redirectNow, 800);   // даём ~0.8с на отправку пинга
-			setTimeout(redirectNow, 3000);  // жёсткий бэкап
+			setTimeout(redirectNow, 900);
+			setTimeout(redirectNow, 3000);
 		})();
+	</script>
+</body>
+</html>
 	</script>
 </body>
 </html>
